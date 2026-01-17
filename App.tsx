@@ -130,7 +130,7 @@ const ProductCard: React.FC<{ product: ProductData }> = ({ product }) => {
       >
         <motion.div 
           className="absolute bottom-0 left-0 right-0 z-0"
-          initial={{ height: '35%', backgroundColor: COLORS.accent }}
+          initial={{ height: '35%', backgroundColor: COLORS.footerBlock }}
           animate={{ height: isHovered ? '100%' : '35%' }}
           transition={{ type: 'spring', stiffness: 100, damping: 20, mass: 0.5 }}
         />
