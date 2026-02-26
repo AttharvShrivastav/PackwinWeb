@@ -2,6 +2,8 @@
 import React, { useState, useRef } from 'react';
 import { motion, useScroll, useSpring, Variants, AnimatePresence, LayoutGroup } from 'framer-motion';
 
+import { Wheat, Box, Pill, FlaskConical, Construction, Shirt } from 'lucide-react';
+
 // --- Constants ---
 const COLORS = {
   bgPrimary: '#FAFAFA',
@@ -11,6 +13,35 @@ const COLORS = {
   accent: '#74B72E', // Brand Green
   footerBlock: '#0B3332', // Deep teal/green from reference
   border: '#E0E0E0',
+};
+// --- Centralized Data Store ---
+const SITE_DATA = {
+  established: "2013",
+  gstin: "23ACTPC9821A1ZV",
+  mission: "To deliver reliable, high-quality plastic packaging solutions through operational excellence, advanced manufacturing, and customer-focused service—creating long-term value for our clients, partners, and stakeholders.",
+  vision: "To be a trusted and forward-looking packaging company, recognized for quality, innovation, and integrity, while continuously evolving to meet the changing needs of industries we serve.",
+  industries: [
+    { area: "Food & Agro", items: "Grains, Rice, Flour, Seeds, Animal Feed" },
+    { area: "FMCG & Consumer", items: "Household Goods, Retail & E-commerce" },
+    { area: "Pharma & Health", items: "Pharmaceuticals & Healthcare" },
+    { area: "Chemicals & Agri", items: "Chemicals, Fertilizers, Resins" },
+    { area: "Construction", items: "Cement & Building Materials" },
+    { area: "Industrial", items: "Textiles, Apparel & Bulk Packaging" }
+  ],
+  // Add/Update this inside SITE_DATA
+  industryFocus: [
+    { title: "Food & Agro", items: "Grains, Rice, Flour, Seeds, Animal Feed", icon: Wheat },
+    { title: "FMCG & Consumer", items: "Personal Care, Retail, E-commerce", icon: Box },
+    { title: "Pharmaceuticals", items: "Healthcare & Sterile Packaging", icon: Pill },
+    { title: "Chemicals", items: "Fertilizers, Resins, Bulk Industrial", icon: FlaskConical },
+    { title: "Construction", items: "Cement, Sand, Aggregates, Building Materials", icon: Construction },
+    { title: "Textiles", items: "Apparel, Yarn & Fabric Bulk Packaging", icon: Shirt }
+  ],
+  footerLinks: {
+    products: ["PP Woven Bags", "BOPP Bags", "LDPE Rolls & Pouches", "Multi-layer Films", "Stretch Films"],
+    support: ["Help Center", "FAQ", "Contact"],
+    legal: ["Privacy Policy", "Terms of Service", `GSTIN: 23ACTPC9821A1ZV`]
+  }
 };
 
 // --- Types ---
@@ -360,47 +391,67 @@ const Hero: React.FC = () => {
 
 const About: React.FC = () => {
   const cfg = getMotionConfig();
-  const values = [
-    { title: "INTEGRITY", desc: "Transparent B2B communication and batch consistency." },
-    { title: "TENACITY", desc: "Packaging designed to withstand extreme handling." },
-    { title: "CIRCULARITY", desc: "100% recyclable virgin polymers for green logistics." },
-  ];
 
   return (
     <section id="about" className="py-20 md:py-40 px-6 bg-white overflow-hidden">
       <div className="max-w-[1200px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-start mb-24">
-          <motion.div
-            initial={{ opacity: 0, x: -cfg.distance }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: cfg.duration }}
-          >
-            <h2 className="text-[10px] font-black uppercase tracking-[0.6em] mb-10" style={{ color: COLORS.accent }}>
-              ABOUT PACKWIN
-            </h2>
-            <div className="text-3xl md:text-5xl font-black leading-[0.9] space-y-10 uppercase tracking-tighter" style={{ color: COLORS.textPrimary }}>
-              <p>Leading the <span className="hover:text-[#74B72E] transition-colors cursor-default">Future</span> of Industrial Bags.</p>
-              <div className="space-y-6 pt-4">
-                <h4 className="text-[9px] font-black uppercase tracking-[0.5em] text-neutral-400">MISSION</h4>
-                <p className="text-base md:text-lg text-neutral-600 font-bold normal-case tracking-normal leading-relaxed max-w-lg border-l-2 pl-6" style={{ borderColor: COLORS.accent }}>
-                  To provide consistent, high-performance industrial packaging that secures global trade and ensures safety in every shipment.
-                </p>
+        {/* Header with established date */}
+        <div className="flex items-center gap-4 mb-12">
+          <h2 className="text-[10px] font-black uppercase tracking-[0.6em]" style={{ color: COLORS.accent }}>
+            ABOUT PACKWIN
+          </h2>
+          <div className="h-[1px] w-12 bg-neutral-200" />
+          <span className="text-[10px] font-black text-neutral-400 tracking-widest uppercase">ESTD. {SITE_DATA.established}</span>
+        </div>
+
+        {/* Main Title - Full Width */}
+        <div className="mb-16">
+          <h3 className="text-4xl md:text-7xl font-black leading-[0.9] uppercase tracking-tighter" style={{ color: COLORS.textPrimary }}>
+            LEADING THE <span style={{ color: COLORS.accent }}>FUTURE</span> OF <br/> PACKAGING.
+          </h3>
+        </div>
+
+        {/* The Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          {/* Mission Block */}
+          <div className="bg-neutral-50 p-10 rounded-[40px] border border-neutral-100 flex flex-col justify-between">
+            <h4 className="text-[9px] font-black uppercase tracking-[0.5em] text-neutral-400 mb-6">OUR MISSION</h4>
+            <p className="text-base md:text-lg text-neutral-600 font-bold leading-relaxed border-l-2 pl-6" style={{ borderColor: COLORS.accent }}>
+              {SITE_DATA.mission}
+            </p>
+          </div>
+
+          {/* Vision Block */}
+          <div className="bg-neutral-50 p-10 rounded-[40px] border border-neutral-100 flex flex-col justify-between">
+            <h4 className="text-[9px] font-black uppercase tracking-[0.5em] text-neutral-400 mb-6">OUR VISION</h4>
+            <p className="text-base md:text-lg text-neutral-600 font-bold leading-relaxed border-l-2 pl-6" style={{ borderColor: COLORS.accent }}>
+              {SITE_DATA.vision}
+            </p>
+          </div>
+
+          {/* Operational Excellence - Full Width (Span 2) */}
+          <div className="md:col-span-2 bg-neutral-900 p-10 md:p-14 rounded-[40px] text-white flex flex-col md:flex-row items-center gap-10">
+            <div className="flex-1">
+              <h5 className="text-[11px] font-black uppercase tracking-[0.4em] mb-4" style={{ color: COLORS.accent }}>Operational Excellence</h5>
+              <p className="text-white/70 text-sm md:text-base font-medium leading-relaxed">
+                Since {SITE_DATA.established}, we have specialized in manufacturing high-tensile polymer solutions that meet the changing needs of global trade through rigorous quality control and advanced extrusion technology.
+              </p>
+            </div>
+            
+            {/* Stats inside the Excellence Block */}
+            <div className="flex gap-4 w-full md:w-auto">
+              <div className="flex-1 md:w-40 p-6 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-sm">
+                 <div className="text-3xl font-black tracking-tighter" style={{ color: COLORS.accent }}>13+</div>
+                 <div className="text-[8px] font-black uppercase text-white/40">Years Exp.</div>
+              </div>
+              <div className="flex-1 md:w-40 p-6 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-sm">
+                 <div className="text-3xl font-black tracking-tighter" style={{ color: COLORS.accent }}>99%</div>
+                 <div className="text-[8px] font-black uppercase text-white/40">Reliability</div>
               </div>
             </div>
-          </motion.div>
-          <div className="grid grid-cols-1 gap-10 pt-16">
-            {values.map((v, i) => (
-              <motion.div 
-                key={i} 
-                whileHover={{ x: 10 }}
-                className="group border-b border-neutral-100 pb-8 cursor-default"
-              >
-                <h5 className="text-[11px] font-black uppercase tracking-[0.4em] mb-3 group-hover:text-[#74B72E] transition-colors">{v.title}</h5>
-                <p className="text-neutral-500 text-sm font-medium leading-relaxed">{v.desc}</p>
-              </motion.div>
-            ))}
           </div>
+
         </div>
       </div>
     </section>
@@ -456,6 +507,82 @@ const TechnicalSection: React.FC = () => {
                </div>
              </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const IndustriesSection: React.FC = () => {
+  return (
+    <section id="industries" className="py-24 md:py-40 px-6 bg-white">
+      <div className="max-w-[1200px] mx-auto">
+        {/* Header Section */}
+        <div className="mb-24 flex flex-col md:flex-row justify-between items-end gap-8">
+          <div className="max-w-xl">
+            <h2 className="text-[10px] font-black uppercase tracking-[0.6em] mb-8" style={{ color: COLORS.accent }}>
+              MARKET REACH
+            </h2>
+            <h3 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
+              DIVERSE <br/> <span style={{ color: COLORS.accent }}>SOLUTIONS.</span>
+            </h3>
+          </div>
+          <p className="max-w-xs text-neutral-500 font-medium text-sm leading-relaxed pb-2">
+            Providing specialized packaging architectures for high-growth sectors across the global supply chain since {SITE_DATA.established}.
+          </p>
+        </div>
+
+        {/* Industry Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SITE_DATA.industryFocus.map((ind, i) => {
+            const IconComponent = ind.icon;
+            return (
+              <motion.div 
+                key={i}
+                whileHover={{ y: -10 }}
+                className="p-10 rounded-[40px] border border-neutral-100 bg-neutral-50 hover:bg-white hover:shadow-2xl hover:shadow-green-900/5 transition-all duration-500 group"
+              >
+                {/* Icon Container - Green by default */}
+                <div 
+                  className="mb-8 p-4 w-16 h-16 rounded-2xl border flex items-center justify-center transition-all duration-500 bg-white shadow-sm group-hover:shadow-md"
+                  style={{ borderColor: `${COLORS.accent}30` }}
+                >
+                  <IconComponent 
+                    size={32} 
+                    strokeWidth={1.5} 
+                    style={{ color: COLORS.accent }}
+                    className="transition-transform duration-500 group-hover:scale-110" 
+                  />
+                </div>
+                
+                <h4 className="text-xl font-black uppercase tracking-tight mb-4" style={{ color: COLORS.textPrimary }}>
+                  {ind.title}
+                </h4>
+                
+                {/* Accent Line - Green by default */}
+                <div 
+                  className="h-[2px] w-12 mb-6 group-hover:w-full transition-all duration-700 origin-left" 
+                  style={{ backgroundColor: COLORS.accent }}
+                />
+                
+                <p className="text-sm text-neutral-500 font-medium leading-relaxed">
+                  {ind.items}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Trust Bar with Green Accents */}
+        <div className="mt-20 p-8 border-y border-neutral-100 flex flex-col md:flex-row justify-between items-center gap-6">
+          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-400">Compliance & Trust</span>
+          <div className="flex items-center gap-4 px-6 py-2 rounded-full bg-neutral-50 border border-neutral-100">
+            <span className="text-[11px] font-black uppercase tracking-widest text-neutral-800">
+              GSTIN: <span style={{ color: COLORS.accent }}>{SITE_DATA.gstin}</span>
+            </span>
+            <div className="w-2.5 h-2.5 rounded-full animate-pulse shadow-[0_0_10px_rgba(116,183,46,0.5)]" style={{ backgroundColor: COLORS.accent }} />
+          </div>
+          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-400 text-right">Verified Manufacturer</span>
         </div>
       </div>
     </section>
@@ -569,7 +696,7 @@ const FooterReplication: React.FC = () => {
   return (
     <footer id="contact" className="py-24 px-6 bg-white">
       <div className="max-w-[1100px] mx-auto">
-        {/* Top Dark Block (Replicated design for contact info) */}
+        {/* Contact Block */}
         <div 
           className="rounded-[40px] px-10 md:px-20 py-16 md:py-24 flex flex-col md:flex-row items-start justify-between text-white mb-24 relative overflow-hidden"
           style={{ backgroundColor: COLORS.footerBlock }}
@@ -581,37 +708,20 @@ const FooterReplication: React.FC = () => {
             <p className="text-white/50 text-sm font-medium leading-relaxed">
               Reach out to our experts for technical consultations and supply chain solutions tailored to your scale.
             </p>
-            <div className="mt-10 space-y-3">
-              <div className="flex items-center gap-3">
-                 <div className="w-1.5 h-1.5 rounded-full bg-[#74B72E] shadow-[0_0_10px_#74B72E]" />
-                 <span className="text-[11px] font-black uppercase tracking-widest text-white/60">Operations Active 24/7</span>
-              </div>
-            </div>
           </div>
-          
-          <div className="w-full md:w-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+          <div className="w-full md:w-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 text-white">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.4em] mb-3 text-white/40">Communications</p>
-              <div className="space-y-4">
-                <div className="text-lg font-bold">sales@packwin.com</div>
-                <div className="text-lg font-bold">+91 98765 43210</div>
-              </div>
+              <div className="text-lg font-bold">sales@packwin.com</div>
             </div>
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.4em] mb-3 text-white/40">Location</p>
-              <div className="space-y-4">
-                <div className="text-sm font-medium leading-relaxed text-white/80">
-                  Industrial Estate, Sector 5,<br/>Hubli, Karnataka - 580023
-                </div>
-                <div className="text-[11px] font-black uppercase tracking-widest text-[#74B72E]">
-                  Manufacturing Unit 04
-                </div>
-              </div>
+              <div className="text-sm font-medium leading-relaxed text-white/80">Indore, Madhya Pradesh, India</div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Link Structure */}
+        {/* Bottom Nav */}
         <div className="flex flex-col md:flex-row justify-between gap-16">
           <div className="max-w-xs">
              <div className="text-xl font-black tracking-tighter uppercase mb-6 flex items-center gap-2">
@@ -619,33 +729,33 @@ const FooterReplication: React.FC = () => {
                PACKWIN
              </div>
              <p className="text-neutral-400 text-sm leading-relaxed font-medium">
-               Providing high-tensile industrial packaging solutions for global trade. Manufacturing excellence at scale.
+               Reliable packaging solutions since {SITE_DATA.established}. Delivering operational excellence for global partners.
              </p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-12 md:gap-24">
             <div className="flex flex-col gap-6">
-              <h5 className="text-[11px] font-black uppercase tracking-widest text-neutral-800">Products</h5>
+              <h5 className="text-[11px] font-black uppercase tracking-widest text-neutral-800">Range</h5>
               <div className="flex flex-col gap-4 text-sm font-medium text-neutral-400">
-                <a href="#" className="hover:text-[#74B72E] transition-colors">PP Woven</a>
-                <a href="#" className="hover:text-[#74B72E] transition-colors">BOPP Lamination</a>
-                <a href="#" className="hover:text-[#74B72E] transition-colors">Flexible Packaging</a>
+                {SITE_DATA.footerLinks.products.map(item => (
+                  <a key={item} href="#products" className="hover:text-[#74B72E] transition-colors">{item}</a>
+                ))}
               </div>
             </div>
             <div className="flex flex-col gap-6">
-              <h5 className="text-[11px] font-black uppercase tracking-widest text-neutral-800">Support</h5>
+              <h5 className="text-[11px] font-black uppercase tracking-widest text-neutral-800">Company</h5>
               <div className="flex flex-col gap-4 text-sm font-medium text-neutral-400">
-                <a href="#" className="hover:text-[#74B72E] transition-colors">Help Center</a>
-                <a href="#faq" className="hover:text-[#74B72E] transition-colors">FAQ</a>
-                <a href="#contact" className="hover:text-[#74B72E] transition-colors">Contact</a>
+                {SITE_DATA.footerLinks.support.map(item => (
+                  <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-[#74B72E] transition-colors">{item}</a>
+                ))}
               </div>
             </div>
             <div className="flex flex-col gap-6">
-              <h5 className="text-[11px] font-black uppercase tracking-widest text-neutral-800">Legal</h5>
+              <h5 className="text-[11px] font-black uppercase tracking-widest text-neutral-800">Identification</h5>
               <div className="flex flex-col gap-4 text-sm font-medium text-neutral-400">
-                <a href="#" className="hover:text-[#74B72E] transition-colors">Privacy Policy</a>
-                <a href="#" className="hover:text-[#74B72E] transition-colors">Terms of Service</a>
-                <a href="#" className="hover:text-[#74B72E] transition-colors">Cookies</a>
+                {SITE_DATA.footerLinks.legal.map(item => (
+                  <span key={item} className="cursor-default">{item}</span>
+                ))}
               </div>
             </div>
           </div>
@@ -678,7 +788,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <About />
-        <TechnicalSection />
+        <TechnicalSection /><IndustriesSection />
         <ProductSection />
         <FAQ />
       </main>
